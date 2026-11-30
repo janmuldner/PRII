@@ -25,19 +25,19 @@ library(terra)
 
 getPRII <- function () {
 
-  # Load grid 20x20km
+  # Load grid 5x5 km
   empty_grid <- getGrid()
 
-  # Load species richness 20km
-  SR_20km <- rast("output/species_richness_20000.tif")
+  # Load species richness 5km
+  SR_5km <- rast("output/species_richness_5000.tif")
 
   # Load 2016 IFL
   ifl_2016 <- st_read("intermediate/ifl_2016.gpkg")
 
   # Scale species richness to 0-1 using the maximum observed richness
-  SRmax <- terra::global(SR_20km, "max", na.rm = TRUE)[1,1]
+  SRmax <- terra::global(SR_5km, "max", na.rm = TRUE)[1,1]
 
-  SR_scaled <- SR_20km / SRmax
+  SR_scaled <- SR_5km / SRmax
 
   # Create IFL presence raster (1 = IFL present, 0 = IFL absent)
   IFL_presence <- terra::rasterize(
@@ -57,16 +57,16 @@ getPRII <- function () {
   # Name raster layer
   names(PRII) <- "PRII"
 
-  writeRaster(PRII, "output/prii.tif", overwrite = TRUE)
+  writeRaster(PRII, "output/prii.tif", overwrite = TRUE) # Close it in QGIS or other software...
 
   return(PRII)
 }
 
 
-
+## Run the PRII
+PRII_v1 <- getPRII()
 
 # SOME STATS
-PRII_v1 <- getPRII()
 
 PRII_values <- terra::values(PRII_v1, na.rm = TRUE)
 
@@ -94,9 +94,6 @@ getImpactfulRoads <- function() {
 
   # Load in roads
   roads <- st_read("intermediate/forest_roads.gpkg")
-
-  # Run PRII v1
-  PRII_v1 <- getPRII()
 
   # Identify cells with PRII > 0.8
   high_impact_cells <- terra::ifel(

@@ -17,7 +17,7 @@ getGrid <- function () {
   # Create empty raster covering the rectangular extent of ROI
   grid <- rast(
     ext(ROI_SpatVect),
-    resolution = 20000,
+    resolution = 5000, # Adjustable for resolution, we agreed for 5km or finer during PEM
     crs = study_crs
   )
 
