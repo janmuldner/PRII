@@ -118,7 +118,7 @@ downloadZipDatasets("RRE", "data/rre.zip", "data/road_expansion", "data/road_exp
 downloadZipDatasets("HR", "data/hr.zip", "data/historic_roads", "data/historic_roads/Kleinschroth_etal_2019_NatSust_data.shp")
 
 # ---- IFL DATA ---- 
-# The years obtained are (2016, 2020, 2025)
+# The years obtained are (2016, 2020, 2025)§
 downloadDatasets("IFL_2016", "data/ifl/ifl_2016.gpkg")
 downloadDatasets("IFL_2020", "data/ifl/ifl_2020.gpkg")
 downloadDatasets("IFL_2025", "data/ifl/ifl_2025.gpkg")

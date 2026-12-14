@@ -5,7 +5,7 @@
 # PRII to be set as working directory
 
 # This script identifies AOH rasters relevant by pairing them to the sci_name of Threatened Mammals subset and
-# obtaining them from the full AOH download dataset. It further prepares those by reprojecting the cells, 
+# obtaining them from the full AOH downloaded dataset. It further prepares those by reprojecting the cells, 
 # clipping their AOH extent to the ROI, and saving into the intermediate directory.
 
 
