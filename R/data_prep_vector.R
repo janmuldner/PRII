@@ -4,8 +4,8 @@
 # 2026/2027
 # PRII to be set as working directory
 
-# This script reads in downloaded vector datasets, and projects them into the study CRS. It clips all datasets to the 
-# ROI, and writes them in the "intermediate" directory in the GPKG format, cleaning global variables.
+# This script reads in downloaded vector datasets, and projects them into the study CRS (first fn). It clips all datasets to the 
+# ROI, and writes them in the "intermediate" directory in the GPKG format (second function), cleaning global variables.
 
 
 # Load packages
@@ -20,6 +20,7 @@ library(terra)
 loadData <- function(file) {
   st_transform(st_read(file), study_crs)
 }
+
 
 # ---- FN: CLIP DATASETS TO ROI AND WRITE TO INTERMEDIATE ----
 # Function that clips a dataset to the ROI and writes output as GPKG into intermediate directory.
@@ -49,6 +50,7 @@ clipData <- function(data_to_be_clipped, exfile) {
 
 # ---- READ IN DATASETS, REPROJECT ----
 recent_roads <- loadData("data/road_expansion/forestroads_afr_2019-01_2025-12.shp")
+historic_roads <- loadData("data/historic_roads/Kleinschroth_etal_2019_NatSust_data.shp")
 concessions <- loadData("data/concessions/OFAC_merged_concessions_no_overlaps_MW_industrial_singlepart_gt1km2.shp")
 ifl_2016 <- loadData("data/ifl/ifl_2016.gpkg")
 ifl_2020 <- loadData("data/ifl/ifl_2020.gpkg")
@@ -57,9 +59,13 @@ iucn <- loadData("data/iucn/RQ1_Phase_I.gpkg") # has to be put in data dir manua
 
 
 
+
+
 # ---- PREPARING ROAD EXPANSION DATA ----
 clipData(recent_roads, "forest_roads") # For the recent roads, this is redundant, but still useful if anything changes in the future (CRS and ROI conditions already met)
 
+# ---- PREPARING HISTORIC ROAD DATA ----
+clipData(historic_roads, "historic_roads") # Here, conversion to GPKG and reprojection is ensured
 
 # ---- PREPARING CONCESSION DATA ---- # Concessions do meet CRS and ROI, but contain invalid geometries
 # Repair self-intersecting rings which occur on many of these poylgons
@@ -111,6 +117,7 @@ clipData(iucn_valid, "threatened_mammals")
 
 # ---- CLEANUP -----
 rm(recent_roads) # all loaded datasets before clipData
+rm(historic_roads)
 rm(concessions)
 rm(ifl_2016)
 rm(ifl_2020)
