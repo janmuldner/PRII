@@ -57,6 +57,8 @@ if (!dir.exists("data/concessions")){
 dataset_urls <- list(
   # Recent road expansion dataset
   RRE = "https://zenodo.org/records/20201702/files/forestroads_afr_2019-01_2025-12.zip?download=1",
+  # Historic (>2003) and old (2003-2018) Roads
+  HR = "https://www.research-collection.ethz.ch/bitstreams/fb68744c-d606-4f79-9bb5-853959f33ea2/download",
   # Intact Forest Landscapes datasets
   IFL_2016 = "https://intactforests.org/shp/IFL_2016.gpkg",
   IFL_2020 = "https://intactforests.org/shp/IFL_2020.gpkg",
@@ -107,11 +109,15 @@ downloadZipDatasets <- function(dataset_name, destfile, exdir, final_file) {
 ## DOWNLOADABLE DATASETS ##
 # find out whether concessions could be added here as well
 
-# ---- ROAD EXPANSION DATA ----
+# ---- RECENT ROAD EXPANSION DATA ----
 # Downloads both .shp and .gjson (.shp seems to be faster for processing)
 downloadZipDatasets("RRE", "data/rre.zip", "data/road_expansion", "data/road_expansion/forestroads_afr_2019-01_2025-12.shp")
 
-# ---- IFL ---- 
+# ---- HISTORIC ROADS DATA ----
+# Download .shp (only available format)
+downloadZipDatasets("HR", "data/hr.zip", "data/historic_roads", "data/historic_roads/Kleinschroth_etal_2019_NatSust_data.shp")
+
+# ---- IFL DATA ---- 
 # The years obtained are (2016, 2020, 2025)
 downloadDatasets("IFL_2016", "data/ifl/ifl_2016.gpkg")
 downloadDatasets("IFL_2020", "data/ifl/ifl_2020.gpkg")
